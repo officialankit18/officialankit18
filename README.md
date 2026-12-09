@@ -1,8 +1,8 @@
-# Ankit Yadav
+![Ankit Yadav — about, skills, featured projects and GitHub statistics](assets/profile-reference.png)
 
-![Ankit Yadav — developer introduction](assets/hero.png)
+[LinkedIn](https://www.linkedin.com/in/ankityadav-304a932a9/) · [GitHub](https://github.com/officialankit18) · [LeetCode](https://leetcode.com/u/__official_ankit_/)
 
-![About me and tech stack](assets/about.svg)
+*Statistics reflect the public GitHub snapshot on 9 December 2026. Language percentages are based on repository code bytes.*
 
 ## Projects / my complete public notebook
 
