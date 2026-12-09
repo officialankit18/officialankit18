@@ -21,8 +21,8 @@ draw.rounded_rectangle((90,90,width-91,height-91),radius=620,fill=255)
 edge=edge.filter(ImageFilter.GaussianBlur(125))
 fade=Image.new('L',(width,height),255)
 fade_draw=ImageDraw.Draw(fade)
-fade_start=2700
-fade_end=3750
+fade_start=3050
+fade_end=3800
 for y in range(fade_start,height):
     alpha=round(255*(max(0,(fade_end-y)/(fade_end-fade_start)))**2)
     fade_draw.line((0,y,width,y),fill=alpha)
@@ -34,7 +34,7 @@ for x in range(width):
     side_draw.line((x,0,x,height),fill=round(255*left*right))
 portrait.putalpha(ImageChops.multiply(portrait.getchannel('A'),ImageChops.multiply(edge,ImageChops.multiply(fade,side))))
 portrait.save(assets/'ankit-soft-edge.png')
-a.imshow(portrait,extent=(535,935,480,-20),zorder=1)
+a.imshow(portrait,extent=(510,950,500,-30),zorder=1)
 def mask(x,y,w,h): a.add_patch(Rectangle((x,y),w,h,color='white',zorder=2))
 def text(x,y,t,size=12): a.text(x,y,t,fontproperties=plain,fontsize=size,va='top',color='#151b28',zorder=3)
 nums=[sum(r['stargazers_count'] for r in repos),sum(r['forks_count'] for r in repos),len(repos),user.get('followers',8),user.get('following',9)]
