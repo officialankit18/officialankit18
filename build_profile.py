@@ -6,10 +6,10 @@ from matplotlib.patches import FancyBboxPatch
 from matplotlib.font_manager import FontProperties
 from PIL import Image
 
-root=pathlib.Path(__file__).resolve().parent; assets=root/'assets'; assets.mkdir(exist_ok=True)
-# Original portrait is preserved in assets/ankit-original.png
+root=pathlib.Path('work/profile'); assets=root/'assets'; assets.mkdir(exist_ok=True)
+shutil.copyfile('C:/Users/Ankit Yadav/Downloads/Untitled design.png',assets/'ankit-original.png')
 photo=Image.open(assets/'ankit-original.png')
-repos=json.loads((root/'public-repositories.json').read_text(encoding='utf-8'))
+repos=json.loads(pathlib.Path('work/repos.json').read_text(encoding='utf-8'))
 user=requests.get('https://api.github.com/users/officialankit18').json()
 font=FontProperties(fname='C:/Windows/Fonts/comic.ttf'); bold=FontProperties(fname='C:/Windows/Fonts/comicbd.ttf')
 plt.rcParams['svg.fonttype']='path'
@@ -23,7 +23,7 @@ f,a=panel('hero',530)
 txt(a,45,38,'Hi there!  /  welcome to my corner',20,color='#4666be')
 txt(a,42,105,"I'm Ankit Yadav",39,b=True); line(a,45,180,560)
 txt(a,48,215,'B.Tech CSE @ PSIT, Kanpur',23)
-txt(a,48,264,'Full Stack Developer | AI Enthusiast',22)
+txt(a,48,264,'Software Developer | AI Enthusiast',22)
 txt(a,48,325,'Building practical solutions with code.\nCurious every day. Creating with purpose.',20)
 box(a,45,430,565,55); txt(a,65,441,'Kanpur, India  /  Code. Build. Learn. Repeat.',17)
 a.imshow(photo,extent=(710,1106,510,15),aspect='auto',zorder=2); save(f,'hero')
@@ -37,7 +37,7 @@ f,a=panel('builder',610)
 box(a,110,0,48,115,'#dce7ff'); box(a,40,88,365,475,'#eef3ff')
 txt(a,65,110,'ANKIT / BUILDER PASS',19,b=True)
 a.imshow(photo,extent=(110,330,425,150),aspect='auto',zorder=2)
-txt(a,65,438,'Ankit Yadav',28,b=True); txt(a,65,490,'Full Stack Developer\nPSIT Kanpur / India',16)
+txt(a,65,438,'Ankit Yadav',28,b=True); txt(a,65,490,'Software Developer\nPSIT Kanpur / India',16)
 txt(a,465,45,'Real work. Always learning.',30,b=True); line(a,470,105,660)
 values=[(str(len(repos)),'Public repos'),(str(sum(r['stargazers_count'] for r in repos)),'Repo stars'),(str(user.get('followers',0)),'Followers')]
 for i,(v,l) in enumerate(values):
@@ -72,11 +72,10 @@ for i,r in enumerate(projects):
 md+='[Profile source repository](https://github.com/officialankit18/officialankit18)\n\n![Builder pass and GitHub snapshot](assets/builder.png)\n\n'
 md+='## Research & milestones\n\n- B.Tech CSE at PSIT Kanpur; CGPA: 7.94/10 (as listed in my profile).\n- OCR and Blockchain Based Framework for Secure Land Record Digitization — listed as under review.\n- 185+ LeetCode problems solved; qualified internal Smart India Hackathon rounds twice.\n- Freelance web delivery, production deployments, and AI/career guidance sessions for students.\n\n'
 md+='### Selected live work\n\n[Shiksharthi](https://shiksharthi.online) · [Vanamriti](https://vanamriti-portal.netlify.app/) · [Land record research](https://research-kadh.onrender.com/) · [MJEC School](https://mjeckanpur.in/) · [Client portfolio](https://himanshusinghparmar.info/)\n\n'
-md+='![Let us connect](assets/connect.png)\n\n'
-for name,desc,url in links: md+=f'[![{name} — {desc}](assets/{name.lower()}.svg)]({url})\n\n'
 md+='*Building reliable software, solving real-world problems, and learning something new every day.*\n'
 (root/'README.md').write_text(md,encoding='utf-8')
-# Repository snapshot is stored alongside this script.
+shutil.copyfile('work/repos.json',root/'public-repositories.json')
 print('Built',len(projects),'project cards and all profile sections.')
+
 
 

@@ -1,4 +1,5 @@
 import pathlib, shutil, json, requests, concurrent.futures
+import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -37,6 +38,29 @@ portrait.save(assets/'ankit-soft-edge.png')
 a.imshow(portrait,extent=(498,962,515,-45),zorder=1)
 def mask(x,y,w,h): a.add_patch(Rectangle((x,y),w,h,color='white',zorder=2))
 def text(x,y,t,size=12): a.text(x,y,t,fontproperties=plain,fontsize=size,va='top',color='#151b28',zorder=3)
+# Refresh the static copy from the supplied artwork.
+source=np.asarray(Image.open(assets/'reference-original.png').convert('RGB'))
+top=source[284,132:517].astype(float)
+bottom=source[375,132:517].astype(float)
+fill=np.stack([((1-t)*top+t*bottom).astype('uint8') for t in np.linspace(0,1,79)])
+edge_alpha=np.minimum(1,np.arange(385)/15)*np.minimum(1,(384-np.arange(385))/55)
+a.imshow(fill,extent=(132,517,370,291),alpha=np.broadcast_to(edge_alpha,(79,385)),zorder=2)
+a.text(137,298,'Software Developer (MERN) |',fontproperties=font,fontsize=18,va='top',color='#111',zorder=3)
+a.text(137,331,'AI Enthusiast',fontproperties=font,fontsize=18,va='top',color='#111',zorder=3)
+mask(53,575,495,139)
+for y,s in zip((579,606,633,660,687),(
+    'Software developer building reliable,',
+    'user-focused applications. I work across',
+    'backend systems, modern interfaces and',
+    'AI integrations to solve practical problems',
+    'with clean, thoughtful code.')):
+    a.text(55,y,s,fontproperties=font,fontsize=13.7,va='top',color='#111',zorder=3)
+# The main graphic now ends with an approach panel instead of a contact panel.
+mask(800,960,399,300)
+a.text(833,975,'How I work',fontproperties=font,fontsize=25,va='top',color='#111',zorder=3)
+a.plot([835,1035],[1018,1018],color='#6b8dff',lw=2,zorder=3)
+for y,s in zip((1058,1112,1166),('Build for real users','Keep the code clear','Learn, improve, repeat')):
+    a.text(836,y,s,fontproperties=font,fontsize=17,va='top',color='#17243c',zorder=3)
 nums=[sum(r['stargazers_count'] for r in repos),sum(r['forks_count'] for r in repos),len(repos),user.get('followers',8),user.get('following',9)]
 mask(218,1075,50,150)
 for y,n in zip([1080,1110,1140,1171,1203],nums): text(220,y,str(n),12)
@@ -57,12 +81,10 @@ for i,(name,pct) in enumerate(display):
  a.plot([496,716],[y+22,y+22],color='#e5e7eb',lw=7,solid_capstyle='round',zorder=3)
  a.plot([496,496+220*pct/100],[y+22,y+22],color=['#eabf26','#5299e9','#a27ae8','#5fc3b0','#f585a4'][i],lw=7,solid_capstyle='round',zorder=4)
 # Use established contact destinations rather than illustrative contact details.
-mask(885,1038,310,181)
-for y,t in [(1045,'LinkedIn / Ankit Yadav'),(1092,'github.com/officialankit18'),(1140,'Let’s talk on LinkedIn'),(1188,'Explore all my projects below')]:
- a.text(890,y,t,fontproperties=font,fontsize=13,va='top',zorder=3)
 fig.savefig(assets/'profile-reference.svg',dpi=100); fig.savefig(assets/'profile-reference.png',dpi=150); plt.close(fig)
 md=(root/'README.md').read_text(encoding='utf-8'); start=md.index('## Projects')
-md='![Ankit Yadav — about, skills, featured projects and GitHub statistics](assets/profile-reference.png)\n\n[LinkedIn](https://www.linkedin.com/in/ankityadav-304a932a9/) · [GitHub](https://github.com/officialankit18) · [LeetCode](https://leetcode.com/u/__official_ankit_/)\n\n*Statistics reflect the public GitHub snapshot on 9 December 2026. Language percentages are based on repository code bytes.*\n\n'+md[start:]
+md='![Ankit Yadav — about, skills, featured projects and GitHub statistics](assets/profile-reference.png)\n\n*Statistics reflect the public GitHub snapshot on 9 December 2026. Language percentages are based on repository code bytes.*\n\n'+md[start:]
+(root/'README.md').write_text(md,encoding='utf-8')
 (root/'README.md').write_text(md,encoding='utf-8')
 shutil.copyfile(assets/'profile-reference.png','outputs/exact-profile-preview.png')
 print('Reference composition complete; original photos preserved.')

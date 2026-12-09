@@ -1,7 +1,5 @@
 ![Ankit Yadav — about, skills, featured projects and GitHub statistics](assets/profile-reference.png)
 
-[LinkedIn](https://www.linkedin.com/in/ankityadav-304a932a9/) · [GitHub](https://github.com/officialankit18) · [LeetCode](https://leetcode.com/u/__official_ankit_/)
-
 *Statistics reflect the public GitHub snapshot on 9 December 2026. Language percentages are based on repository code bytes.*
 
 ## Projects / my complete public notebook
@@ -65,12 +63,5 @@
 
 [Shiksharthi](https://shiksharthi.online) · [Vanamriti](https://vanamriti-portal.netlify.app/) · [Land record research](https://research-kadh.onrender.com/) · [MJEC School](https://mjeckanpur.in/) · [Client portfolio](https://himanshusinghparmar.info/)
 
-![Let us connect](assets/connect.png)
-
-[![LinkedIn — Connect & exchange ideas](assets/linkedin.svg)](https://www.linkedin.com/in/ankityadav-304a932a9/)
-
-[![GitHub — Explore everything I build](assets/github.svg)](https://github.com/officialankit18)
-
-[![LeetCode — Problem solving notebook](assets/leetcode.svg)](https://leetcode.com/u/__official_ankit_/)
-
 *Building reliable software, solving real-world problems, and learning something new every day.*
+
