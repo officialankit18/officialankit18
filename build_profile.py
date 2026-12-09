@@ -6,10 +6,10 @@ from matplotlib.patches import FancyBboxPatch
 from matplotlib.font_manager import FontProperties
 from PIL import Image
 
-root=pathlib.Path('work/profile'); assets=root/'assets'; assets.mkdir(exist_ok=True)
-shutil.copyfile('C:/Users/Ankit Yadav/Downloads/Untitled design.png',assets/'ankit-original.png')
+root=pathlib.Path(__file__).resolve().parent; assets=root/'assets'; assets.mkdir(exist_ok=True)
+# Original portrait is preserved in assets/ankit-original.png
 photo=Image.open(assets/'ankit-original.png')
-repos=json.loads(pathlib.Path('work/repos.json').read_text(encoding='utf-8'))
+repos=json.loads((root/'public-repositories.json').read_text(encoding='utf-8'))
 user=requests.get('https://api.github.com/users/officialankit18').json()
 font=FontProperties(fname='C:/Windows/Fonts/comic.ttf'); bold=FontProperties(fname='C:/Windows/Fonts/comicbd.ttf')
 plt.rcParams['svg.fonttype']='path'
@@ -26,7 +26,7 @@ txt(a,48,215,'B.Tech CSE @ PSIT, Kanpur',23)
 txt(a,48,264,'Full Stack Developer | AI Enthusiast',22)
 txt(a,48,325,'Building practical solutions with code.\nCurious every day. Creating with purpose.',20)
 box(a,45,430,565,55); txt(a,65,441,'Kanpur, India  /  Code. Build. Learn. Repeat.',17)
-a.imshow(photo,extent=(710,1106,510,15),aspect='auto'); save(f,'hero')
+a.imshow(photo,extent=(710,1106,510,15),aspect='auto',zorder=2); save(f,'hero')
 f,a=panel('about',350)
 txt(a,40,30,'A little about me',27,b=True); line(a,40,85,360)
 txt(a,40,110,'Computer Science student building practical,\nuser-focused applications. Interested in\nfull stack development, AI integration,\nbackend engineering and scalable systems.',19)
@@ -36,7 +36,7 @@ txt(a,40,290,'Learning by building. Solving real problems, one project at a time
 f,a=panel('builder',610)
 box(a,110,0,48,115,'#dce7ff'); box(a,40,88,365,475,'#eef3ff')
 txt(a,65,110,'ANKIT / BUILDER PASS',19,b=True)
-a.imshow(photo,extent=(110,330,425,150),aspect='auto')
+a.imshow(photo,extent=(110,330,425,150),aspect='auto',zorder=2)
 txt(a,65,438,'Ankit Yadav',28,b=True); txt(a,65,490,'Full Stack Developer\nPSIT Kanpur / India',16)
 txt(a,465,45,'Real work. Always learning.',30,b=True); line(a,470,105,660)
 values=[(str(len(repos)),'Public repos'),(str(sum(r['stargazers_count'] for r in repos)),'Repo stars'),(str(user.get('followers',0)),'Followers')]
@@ -48,7 +48,7 @@ txt(a,470,440,'185+ DSA problems / freelance delivery\nHackathons / research / s
 txt(a,470,535,'Public GitHub snapshot / 09 December 2026',13,color='#61708c'); save(f,'builder')
 f,a=panel('connect',390)
 txt(a,40,30,"Let's connect",32,b=True); line(a,40,92,370)
-a.imshow(photo,extent=(100,324,385,105),aspect='auto')
+a.imshow(photo,extent=(100,324,385,105),aspect='auto',zorder=2)
 txt(a,475,35,'Build something meaningful.',28,b=True)
 txt(a,475,105,'Ideas, collaborations, freelance work\nor a good conversation about technology.',20)
 txt(a,475,205,'Find me through the cards below.',20,color='#4666be'); save(f,'connect')
@@ -76,6 +76,7 @@ md+='![Let us connect](assets/connect.png)\n\n'
 for name,desc,url in links: md+=f'[![{name} — {desc}](assets/{name.lower()}.svg)]({url})\n\n'
 md+='*Building reliable software, solving real-world problems, and learning something new every day.*\n'
 (root/'README.md').write_text(md,encoding='utf-8')
-shutil.copyfile('work/repos.json',root/'public-repositories.json')
+# Repository snapshot is stored alongside this script.
 print('Built',len(projects),'project cards and all profile sections.')
+
 
