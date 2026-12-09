@@ -34,7 +34,7 @@ for x in range(width):
     side_draw.line((x,0,x,height),fill=round(255*left*right))
 portrait.putalpha(ImageChops.multiply(portrait.getchannel('A'),ImageChops.multiply(edge,ImageChops.multiply(fade,side))))
 portrait.save(assets/'ankit-soft-edge.png')
-a.imshow(portrait,extent=(510,950,500,-30),zorder=1)
+a.imshow(portrait,extent=(498,962,515,-45),zorder=1)
 def mask(x,y,w,h): a.add_patch(Rectangle((x,y),w,h,color='white',zorder=2))
 def text(x,y,t,size=12): a.text(x,y,t,fontproperties=plain,fontsize=size,va='top',color='#151b28',zorder=3)
 nums=[sum(r['stargazers_count'] for r in repos),sum(r['forks_count'] for r in repos),len(repos),user.get('followers',8),user.get('following',9)]
