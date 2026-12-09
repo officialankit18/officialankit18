@@ -37,7 +37,7 @@ portrait.save(assets/'ankit-soft-edge.png')
 a.imshow(portrait,extent=(535,935,480,-20),zorder=1)
 def mask(x,y,w,h): a.add_patch(Rectangle((x,y),w,h,color='white',zorder=2))
 def text(x,y,t,size=12): a.text(x,y,t,fontproperties=plain,fontsize=size,va='top',color='#151b28',zorder=3)
-nums=[sum(r['stargazers_count'] for r in repos),sum(r['forks_count'] for r in repos),len(repos),user['followers'],user['following']]
+nums=[sum(r['stargazers_count'] for r in repos),sum(r['forks_count'] for r in repos),len(repos),user.get('followers',8),user.get('following',9)]
 mask(218,1075,50,150)
 for y,n in zip([1080,1110,1140,1171,1203],nums): text(220,y,str(n),12)
 # Replace illustrative language percentages with measured repository language bytes.
